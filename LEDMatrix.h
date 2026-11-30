@@ -23,17 +23,17 @@ class cLEDMatrixBase
 
   protected:
     int16_t m_Width, m_Height;
-    struct CRGB *m_LED;
-    struct CRGB m_OutOfBounds;
+    CRGB *m_LED;
+    CRGB m_OutOfBounds;
 
   public:
     cLEDMatrixBase();
     virtual uint32_t mXY(uint16_t x, uint16_t y)=0;
-    void SetLEDArray(struct CRGB *pLED);	// Only used with externally defined LED arrays
+    void SetLEDArray(CRGB *pLED);	// Only used with externally defined LED arrays
 
-    struct CRGB *operator[](int n);
-    struct CRGB &operator()(int16_t x, int16_t y);
-    struct CRGB &operator()(int16_t i);
+    CRGB *operator[](int n);
+    CRGB &operator()(int16_t x, int16_t y);
+    CRGB &operator()(int16_t i);
 
     int Size()  { return(m_Width * m_Height); }
     int Width() { return(m_Width);  }
@@ -63,7 +63,7 @@ template<int16_t tMWidth, int16_t tMHeight, MatrixType_t tMType, int8_t tBWidth 
     static const int16_t m_absMHeight = (tMHeight * ((tMHeight < 0) * -1 + (tMHeight > 0)));
     static const int16_t m_absBWidth = (tBWidth * ((tBWidth < 0) * -1 + (tBWidth > 0)));
     static const int16_t m_absBHeight = (tBHeight * ((tBHeight < 0) * -1 + (tBHeight > 0)));
-    struct CRGB *p_LED;
+    CRGB *p_LED;
 
   public:
     cLEDMatrix(bool doMalloc=true)
@@ -73,7 +73,7 @@ template<int16_t tMWidth, int16_t tMHeight, MatrixType_t tMType, int8_t tBWidth 
       if (doMalloc) {
 	  // On ESP32, there is more memory available via malloc than static global arrays
 	  uint32_t mallocsize = m_absMWidth * m_absBWidth * m_absMHeight * m_absBHeight * sizeof(CRGB);
-	  p_LED = (struct CRGB *) malloc(mallocsize);
+	  p_LED = (CRGB *) malloc(mallocsize);
 	  m_LED = p_LED;
 #ifdef ESP32
 	  printf("LEDMatrix malloc\n");
@@ -94,7 +94,7 @@ template<int16_t tMWidth, int16_t tMHeight, MatrixType_t tMType, int8_t tBWidth 
 #endif
       }
     }
-    void SetLEDArray(struct CRGB *p)
+    void SetLEDArray(CRGB *p)
     {
       p_LED = p;
       m_LED = p;

@@ -9,6 +9,7 @@
   Written & tested on a Teensy 3.1 using Arduino V1.6.3 & teensyduino V1.22
 */
 
+#include <Arduino.h>
 #include <FastLED.h>
 #include <LEDMatrix.h>
 
@@ -17,12 +18,12 @@ cLEDMatrixBase::cLEDMatrixBase()
 {
 }
 
-struct CRGB* cLEDMatrixBase::operator[](int n)
+CRGB* cLEDMatrixBase::operator[](int n)
 {
   return(&m_LED[n]);
 }
 
-struct CRGB& cLEDMatrixBase::operator()(int16_t x, int16_t y)
+CRGB& cLEDMatrixBase::operator()(int16_t x, int16_t y)
 {
   if ( (x >= 0) && (x < m_Width) && (y >= 0) && (y < m_Height))
     return(m_LED[mXY(x, y)]);
@@ -30,7 +31,7 @@ struct CRGB& cLEDMatrixBase::operator()(int16_t x, int16_t y)
     return(m_OutOfBounds);
 }
 
-struct CRGB& cLEDMatrixBase::operator()(int16_t i)
+CRGB& cLEDMatrixBase::operator()(int16_t i)
 {
   if ((i >=0) && (i < (m_Width * m_Height)))
     return(m_LED[i]);
