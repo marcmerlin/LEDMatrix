@@ -7,6 +7,8 @@
 #ifndef LEDMatrix_h
 #define LEDMatrix_h
 
+#include <Arduino.h>
+
 enum MatrixType_t { HORIZONTAL_MATRIX,
                     VERTICAL_MATRIX,
                     HORIZONTAL_ZIGZAG_MATRIX,
